@@ -1,38 +1,41 @@
-import { useMemo, useRef, useState } from "react";
-
+import { BrowserRouter, NavLink, Route, Routes, useParams } from "react-router-dom";
 import "./App.css";
+import UseMemoExample from "./components/UseMemoExample.jsx";
+import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
+function Home() {
+    return <main>Home</main>;
+}
+
+function Customer() {
+    const { name } = useParams();
+
+    return <main>Hello: {name}</main>;
+}
 
 function App() {
-    const [selected, setSelected] = useState(0);
-    const counter = useRef(0);
-    const [other, setOther] = useState(0);
-
-    const costlyResult = useMemo(() => {
-        for (let i = 0; i < 2_000_000_000; i++) {
-            // Simulate a costly operation
-        }
-        counter.current += 1;
-
-        return selected * 2;
-    }, [selected]);
-
     return (
-        <>
-            <p>
-                Selected: {selected}
-                <br />
-                Result: {costlyResult}
-                <br />
-                Other: {other}
-                <br />
-                Counter: {counter.current}
-            </p>
+        <BrowserRouter>
+            <Navbar expand="lg" className="bg-body-tertiary">
+                <Container>
+                    <Navbar.Brand href="/">reactexample</Navbar.Brand>
+                    <Navbar.Toggle aria-controls="basic-navbar-nav" />
+                    <Navbar.Collapse id="basic-navbar-nav">
+                        <Nav className="me-auto">
+                            <NavDropdown title="Dropdown" id="basic-nav-dropdown">
+                                <NavDropdown.Item href="/use-memo">usememo</NavDropdown.Item>
+                                <NavDropdown.Item href="/customer/John">useparams</NavDropdown.Item>
+                            </NavDropdown>
+                        </Nav>
+                    </Navbar.Collapse>
+                </Container>
+            </Navbar>
 
-            <button onClick={() => setSelected(1)}>1</button>
-            <button onClick={() => setSelected(2)}>2</button>
-            <button onClick={() => setSelected(3)}>3</button>
-            <button onClick={() => setOther(other + 1)}>Update other state</button>
-        </>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/use-memo" element={<UseMemoExample />} />
+                <Route path="/customer/:name" element={<Customer />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
